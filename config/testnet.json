@@ -1,0 +1,88 @@
+{
+  "network": {
+    "name": "Stellar Testnet",
+    "protocolVersion": 30,
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "horizonUrl": "https://horizon-testnet.stellar.org",
+    "friendbotUrl": "https://friendbot.stellar.org",
+    "explorerBaseUrl": "https://stellar.expert/explorer/testnet"
+  },
+  "blend": {
+    "poolId": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+    "poolFactoryV2Id": "CDV6RX4CGPCOKGTBFS52V3LMWQGZN3LCQTXF5RVPOOCG4XVMHXQ4NTF6",
+    "backstopV2Id": "CBDVWXT433PRVTUNM56C3JREF3HIZHRBA64NB2C3B2UNCKIS65ZYCLZA",
+    "verifiedReserves": {
+      "XLM": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "USDC": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+      "wETH": "CAZAQB3D7KSLSNOSQKYD2V4JP5V2Y3B4RDJZRLBFCCIXDCTE3WHSY3UE",
+      "wBTC": "CAP5AMC2OHNVREO66DFIN6DHJMPOBAJ2KCDDIMFBR7WWJH5RZBFM3UEI"
+    }
+  },
+  "assets": {
+    "XLM": {
+      "symbol": "XLM",
+      "name": "Stellar Lumens (Native)",
+      "decimals": 7,
+      "issuer": "native",
+      "sacContractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "yieldRoute": "blend_v2",
+      "badge": "LIVE BLEND V2"
+    },
+    "USDC_BLEND": {
+      "symbol": "USDC",
+      "name": "Blend Testnet USDC",
+      "decimals": 7,
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "sacContractId": "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU",
+      "yieldRoute": "blend_v2",
+      "badge": "LIVE BLEND V2"
+    },
+    "USDC_CIRCLE": {
+      "symbol": "USDC",
+      "name": "Circle Testnet USDC",
+      "decimals": 7,
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "sacContractId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "yieldRoute": "mock_vault",
+      "badge": "MOCK VAULT — TESTNET ASSET FALLBACK"
+    },
+    "EURC": {
+      "symbol": "EURC",
+      "name": "Circle Testnet EURC",
+      "decimals": 7,
+      "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "sacContractId": "CCUUDM434BMZMYWYDITHFXHDMIVTGGD6T2I5UKNX5BSLXLW7HVR4MCGZ",
+      "yieldRoute": "mock_vault",
+      "badge": "MOCK VAULT — TESTNET ASSET FALLBACK"
+    },
+    "USDT0": {
+      "symbol": "USDT0",
+      "name": "Testnet Mock USDT0",
+      "decimals": 7,
+      "issuer": "GDOUCLEBDHLNSGZ7I4H2X24PYCP24XTCHRKULBJGCJU4AGCF3AQ34IBQ",
+      "sacContractId": "CCJG5FUCMS5VCOOT7TJJXZNAMAPGGGZFXLKRKBFJCF3373A47ZVVUYTO",
+      "status": "deployed_live_testnet",
+      "mainnetSacReference": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+      "yieldRoute": "mock_vault",
+      "badge": "MOCK VAULT — TESTNET ASSET FALLBACK"
+    }
+  },
+  "muxflowTreasuryContractId": "CA5JCGEKRS3YGNG4ON6NACXWKUX3HL2AR2ENKOYHNRJ2L7WCTKO3DKTZ",
+  "mockYieldVaultContractId": "CA7F4IF2MU4FLMD7FCDRVQCQWDEZGWCSGFJAQSLBMR26IDLNACI2WYFW",
+  "adminPublicKey": "GDET4M4I5JDX5LHACSGXCNGQHF4B7KB37GA72DXD2BUU2HT4NTQFPKMD",
+  "relayerPublicKey": "GCUTFNWTONKYGWVD43FYIKVPFGTFJ3IYRIQTB656XYGC57GDH2DIWH2Y",
+  "verifiedTxHashes": {
+    "deployMockYieldVault": "faf968dd3b21452e102cc63f7287d6d0efafc29457d6624e91c65113eff110c5",
+    "deployMuxflowTreasury": "451880bb1724a830366cb98f2908925bc3a02549e99fe23cd3ce8115eb436a6e",
+    "deployTestnetUsdt0Sac": "82a4c8738a555cf4990b13121fab736ed706c4e2c0ec46754d2ba6fe34af9624",
+    "configureAssetRoutes": "de11b47d26f199261fab9fe4a83dae7d13c6443da5a7cf7f736c20a5809d1c76",
+    "blendSupplySmokeTest": "e97ce68cebfbb87d8fd0dacc306c5399f3d96565ad1fd57b7c0126d8cd674d13",
+    "pathADirectTransfer": "6e94f92881874636dfe1101fb1a03548916fd6fd53a87e3a55a430d7a96629a6",
+    "pathAReconcileSweep": "21c75ed31bff6d0b40c003ef05f0e8f883d4dd5c56a44ea772a35312c574f012",
+    "pathBAtomicPayInvoice": "e97ce68cebfbb87d8fd0dacc306c5399f3d96565ad1fd57b7c0126d8cd674d13",
+    "usdt0MockVaultPayInvoice": "1cb8106723a93bd9769ced236d5f5a3aaebe77606c80dd70eeba9f10195ceeb0",
+    "withdrawYieldBlendV2": "a60bc14956df98fee2468a84c8257409e4a579e945be9270e020da917c62a933"
+  },
+  "demoBuyerPublicKey": "GBFFEWMQD5OCX7BL3TBNZ5K25W5TCEAOVTJNEPPXOYZCTF2W6EP7FVS3"
+}
