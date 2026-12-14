@@ -1,0 +1,55 @@
+{
+  "name": "@muxflow/w-compat",
+  "version": "0.1.0",
+  "description": "Stellar Protocol 30 CAP-84 (W...) Muxed Contract StrKey utilities, SAC event parser, wallet/RPC compatibility probe, and signed ERP webhook SDK",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./strkey": {
+      "types": "./dist/strkey.d.ts",
+      "import": "./dist/strkey.js",
+      "default": "./dist/strkey.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "import": "./dist/events.js",
+      "default": "./dist/events.js"
+    },
+    "./wallet-probe": {
+      "types": "./dist/wallet-probe.d.ts",
+      "import": "./dist/wallet-probe.js",
+      "default": "./dist/wallet-probe.js"
+    },
+    "./webhook": {
+      "types": "./dist/webhook.d.ts",
+      "import": "./dist/webhook.js",
+      "default": "./dist/webhook.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "vitest": "^5.1.2"
+  }
+}
