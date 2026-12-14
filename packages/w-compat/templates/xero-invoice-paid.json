@@ -1,0 +1,34 @@
+{
+  "$comment": "MuxFlow ErpWebhookPayload -> Xero Accounting API (POST /api.xro/2.0/Payments)",
+  "muxflowEvent": "{{event}}",
+  "idempotencyHeader": {
+    "Idempotency-Key": "{{idempotencyKey}}"
+  },
+  "xeroPayload": {
+    "Payments": [
+      {
+        "Invoice": {
+          "InvoiceNumber": "INV-{{invoice.invoiceId}}"
+        },
+        "Account": {
+          "Code": "{{accountingEntries[0].account}}"
+        },
+        "Date": "{{timestamp}}",
+        "Amount": "{{invoice.amountFormatted}}",
+        "CurrencyCode": "{{invoice.assetCode}}",
+        "Reference": "Stellar CAP-84 W={{invoice.wAddress}} | TX={{ledger.txHash}} | Yield={{yield.adapter}}",
+        "IsReconciled": true,
+        "Status": "AUTHORISED"
+      }
+    ]
+  },
+  "reconciliationMetadata": {
+    "network": "{{network}}",
+    "settlementPath": "{{invoice.settlementPath}}",
+    "treasuryContractId": "{{invoice.treasuryContractId}}",
+    "payer": "{{invoice.payer}}",
+    "yieldRouted": "{{yield.routed}}",
+    "yieldPoolAddress": "{{yield.poolAddress}}",
+    "explorerUrl": "{{ledger.explorerUrl}}"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$comment": "MuxFlow ErpWebhookPayload -> QuickBooks Online API (POST /v3/company/:realmId/payment)",
+  "muxflowEvent": "{{event}}",
+  "idempotencyKey": "{{idempotencyKey}}",
+  "quickBooksPayment": {
+    "TotalAmt": "{{invoice.amountFormatted}}",
+    "TxnDate": "{{timestamp}}",
+    "CurrencyRef": {
+      "value": "{{invoice.assetCode}}"
+    },
+    "CustomerRef": {
+      "value": "{{invoice.payer}}",
+      "name": "Stellar Payer ({{invoice.payer}})"
+    },
+    "DepositToAccountRef": {
+      "name": "{{accountingEntries[0].account}}"
+    },
+    "PaymentRefNum": "STELLAR-{{invoice.invoiceId}}",
+    "PrivateNote": "MuxFlow CAP-84 Settlement | W={{invoice.wAddress}} | Path={{invoice.settlementPath}} | Yield={{yield.adapter}} ({{yield.poolAddress}}) | Ledger={{ledger.sequence}} | Explorer={{ledger.explorerUrl}}",
+    "Line": [
+      {
+        "Amount": "{{invoice.amountFormatted}}",
+        "LinkedTxn": [
+          {
+            "TxnId": "{{invoice.invoiceId}}",
+            "TxnType": "Invoice"
+          }
+        ]
+      }
+    ]
+  }
+}

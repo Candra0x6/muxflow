@@ -1,0 +1,43 @@
+{
+  "$comment": "MuxFlow ErpWebhookPayload -> Jurnal by Mekari (Indonesia SME Accounting — Budi Central Java Coffee Exporter)",
+  "muxflowEvent": "{{event}}",
+  "idempotencyKey": "{{idempotencyKey}}",
+  "jurnalReceivePayment": {
+    "receive_payment": {
+      "transaction_date": "{{timestamp}}",
+      "custom_id": "MUXFLOW-INV-{{invoice.invoiceId}}",
+      "deposit_to_name": "1-10101 Kas & Treasury Stellar Blend ({{invoice.assetCode}})",
+      "payment_method_name": "Stellar Protocol 30 CAP-84 (W...)",
+      "is_draft": false,
+      "memo": "Pelunasan Ekspor Kopi INV-{{invoice.invoiceId}} | W={{invoice.wAddress}} | Yield={{yield.adapter}} | TX={{ledger.txHash}}",
+      "records_attributes": [
+        {
+          "transaction_no": "INV-{{invoice.invoiceId}}",
+          "amount": "{{invoice.amountFormatted}}"
+        }
+      ]
+    }
+  },
+  "doubleEntryJournalPreview": [
+    {
+      "kodeAkun": "1-10101",
+      "namaAkun": "Kas & Treasury Yield Blend ({{accountingEntries[0].account}})",
+      "debit": "{{accountingEntries[0].debit}}",
+      "kredit": "{{accountingEntries[0].credit}}",
+      "mataUang": "{{accountingEntries[0].currency}}"
+    },
+    {
+      "kodeAkun": "1-10200",
+      "namaAkun": "Piutang Usaha Ekspor ({{accountingEntries[1].account}})",
+      "debit": "{{accountingEntries[1].debit}}",
+      "kredit": "{{accountingEntries[1].credit}}",
+      "mataUang": "{{accountingEntries[1].currency}}"
+    }
+  ],
+  "auditTrail": {
+    "network": "{{network}}",
+    "ledgerSequence": "{{ledger.sequence}}",
+    "txHash": "{{ledger.txHash}}",
+    "explorerUrl": "{{ledger.explorerUrl}}"
+  }
+}
