@@ -1,0 +1,33 @@
+{
+  "name": "muxflow-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MuxFlow — CAP-84 (W...) Muxed Contract Payment Routing & Blend v2.1 Auto-Yield Treasury on Stellar Protocol 30",
+  "license": "MIT",
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @muxflow/web dev",
+    "build": "pnpm -r --workspace-concurrency=2 build",
+    "build:sdk": "pnpm --filter @muxflow/w-compat build",
+    "build:cli": "pnpm --filter muxflow-demo build",
+    "build:web": "pnpm --filter @muxflow/web build",
+    "test": "pnpm -r test",
+    "test:sdk": "pnpm --filter @muxflow/w-compat test",
+    "test:contracts": "cargo test --workspace",
+    "typecheck": "pnpm -r typecheck",
+    "demo": "pnpm --filter muxflow-demo start",
+    "contracts:build": "stellar contract build",
+    "contracts:test": "cargo test --workspace",
+    "contracts:deploy": "bash scripts/deploy-testnet.sh"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
