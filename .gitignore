@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js / Frontend builds
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Rust / Soroban / Cargo
+target/
+**/*.rs.bk
+*.wasm.map
+
+# Environment & Secrets (NEVER commit private keys or credentials)
+.env
+.env.*
+!.env.example
+.stellar/
+*.secret
+*.key
+*.pem
+*.p12
+identities/
+secrets/
+
+# Local runtime databases & logs
+apps/web/data/*.json
+apps/web/data/*.sqlite
+apps/web/data/*.db
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing & Coverage
+coverage/
+playwright-report/
+test-results/
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.log
+*.swp
+*.swo
+
+# Local scratch idea input (never push publicly)
+core-ide.md
+apps/web/.data/
